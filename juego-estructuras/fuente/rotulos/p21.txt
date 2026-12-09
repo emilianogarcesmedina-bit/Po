@@ -1,0 +1,9 @@
+# Región inguinal: conducto inguinal y vasos femorales
+0: Músculo transverso del abdomen
+1+2: Músculo oblicuo interno del abdomen (reclinado)
+3: Ligamento inguinal
+4+5: Cordón espermático, con excepción del conducto deferente
+6+7: Conducto deferente y ligamento
+9: Arteria circunfleja ilíaca superficial
+10: Arteria y venas femorales
+11+12: Ganglios linfáticos

@@ -1,0 +1,7 @@
+# Bazo: cara visceral e hilio esplénico
+0+1: Ligamentos gastroesplénicos
+2: Arteria esplénica
+3: Cola del páncreas
+4: Borde anterior del bazo
+11: Borde superior del bazo
+12+13: Ligamento gastroesplénico

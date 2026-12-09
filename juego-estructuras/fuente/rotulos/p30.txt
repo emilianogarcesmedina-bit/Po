@@ -1,0 +1,27 @@
+# Pelvis masculina: vista lateral (vasos, nervios y vísceras)
+0: Arteria ilíaca interna
+1: Arteria ilíaca externa
+2.1: Uréter
+2.2: Nervio obturador
+2.3: Arteria umbilical
+3: Vejiga urinaria
+4: Sínfisis del pubis
+6: Uretra prostática
+8+9: Músculo esfínter externo de la uretra
+10: Uretra esponjosa
+11+12: Cuerpo cavernoso del pene
+14: Glande del pene
+22: Hueso sacro
+23: Promontorio del sacro
+24: Arteria sacra lateral
+25.1: Plexo sacro
+25.2: Arteria glútea inferior
+25.3: Arteria pudenda interna
+25.4: Plexo hipogástrico inferior
+26: Conducto deferente
+27: Recto
+28: Vesícula seminal
+29: Plexo venoso prostático
+30: Próstata
+32: Conducto anal
+33: Cuerpo esponjoso del pene

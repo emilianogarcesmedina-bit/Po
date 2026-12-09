@@ -1,0 +1,22 @@
+# Pared torácica anterior: cara posterior (vista interna)
+0: Músculo esternocleidomastoideo
+1: Clavícula
+3: Músculo intercostal interno
+4+5: Músculo transverso del tórax
+6+7: Arterias y nervios intercostales
+8+9: Arterias y nervios intercostales
+10+[360,900,105,25]: Arteria musculofrénica
+11: Arteria y vena epigástricas superiores
+12: Diafragma
+13: Músculo recto del abdomen
+21+22: Arteria subclavia y plexo braquial
+23: Primera costilla
+24: Arteria y vena torácica interna
+25: Esternón
+26+27: Músculos intercostales íntimos
+28: Arteria y vena intercostal
+29: Apófisis xifoides
+30: Diafragma
+31: Línea alba
+32: Lámina posterior de la vaina del músculo recto del abdomen
+33: Músculo transverso del abdomen

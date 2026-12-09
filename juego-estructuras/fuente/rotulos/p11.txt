@@ -1,0 +1,19 @@
+# Saco pericárdico: pared posterior (corazón retirado)
+0: Vena mamaria interna
+1: Vena cava superior
+2+4: Seno oblicuo del pericardio
+5: Venas pulmonares
+6: Esófago
+7+[285,752,110,30]: Ramas del nervio vago derecho
+[410,755,147,30]: Mesocardio
+9: Vena cava inferior
+10+11: Lóbulo medio del pulmón derecho
+[345,1080,158,33]: Diafragma
+21+22: Lóbulo superior del pulmón izquierdo
+23: Aorta ascendente
+24: Tronco pulmonar
+25+26: Seno transverso del pericardio
+27+28: Venas pulmonares izquierdas
+29+30.1: Aorta descendente y nervio vago izquierdo
+30.2+31: Pulmón izquierdo (adyacente al pericardio)
+32: Pericardio

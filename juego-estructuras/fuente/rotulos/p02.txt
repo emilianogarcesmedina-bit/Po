@@ -1,0 +1,25 @@
+# Espalda: músculos profundos (erector de la columna)
+0: Músculo recto posterior menor de la cabeza
+2: Músculo recto posterior mayor de la cabeza
+3: Músculo oblicuo inferior de la cabeza
+4: Apófisis espinosa del axis
+6: Músculo semiespinoso cervical
+7+8: Apófisis espinosa de la séptima vértebra cervical
+10: Músculo iliocostal cervical
+11+13: Músculos intercostales externos
+14: Músculo iliocostal torácico
+15: Músculo longísimo torácico
+17+18: Músculo iliocostal lumbar
+19+21: Músculo oblicuo externo del abdomen
+29: Músculo longísimo de la cabeza
+32: Músculo elevador de la escápula
+33: Músculo longísimo cervical
+34: Músculo iliocostal cervical
+35: Músculo romboides mayor
+36: Músculo espinoso torácico
+[1430,540,356,46]: Músculo iliocostal torácico
+38: Músculo longísimo torácico
+39: Músculo serrato posterior inferior
+40: Músculo iliocostal lumbar
+41: Músculo oblicuo interno del abdomen
+42: Cresta ilíaca

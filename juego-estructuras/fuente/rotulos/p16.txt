@@ -1,0 +1,32 @@
+# Mediastino posterior: plexo esofágico y bronquios
+0: Nervios supraclaviculares
+1: Vena yugular interna y asa cervical
+2: Músculo omohioideo
+4: Nervio vago derecho
+5+6: Arteria subclavia derecha y nervio laríngeo recurrente derecho
+7: Vena subclavia derecha
+8: Ramo cardíaco cervical superior del nervio vago derecho
+9+10: Ramo cardíaco cervical inferior del nervio vago derecho
+11: Vena ácigos
+12: Pulmón derecho
+13+14: Arteria pulmonar derecha
+17: Venas pulmonares derechas
+19: Esófago
+20: Plexo esofágico
+21: Nervio frénico
+23+24: Vena cava inferior
+27: Pericardio
+33: Laringe (cartílago tiroides)
+34: Glándula tiroides
+35: Vena yugular interna izquierda
+36+37: Esófago y nervio laríngeo recurrente izquierdo
+38: Tráquea
+39: Nervio vago izquierdo
+40: Arco de la aorta
+41+42.1: Nervio laríngeo recurrente izquierdo
+42.2: Bifurcación traqueal
+43: Arteria pulmonar izquierda
+46: Bronquio pulmonar
+48+49: Venas pulmonares izquierdas
+50: Pulmón izquierdo
+51: Nervio frénico izquierdo

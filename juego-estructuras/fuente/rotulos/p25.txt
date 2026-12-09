@@ -1,0 +1,20 @@
+# Abdomen superior: estómago, duodeno y bolsa omental
+0: Ligamento falciforme y redondo del hígado
+1: Hígado
+2+3: Ligamento hepatoduodenal
+4+5: Vesícula biliar (fondo)
+6+7: Foramen omental
+8: Porción superior del duodeno
+9: Píloro
+10+11: Porción descendente del duodeno
+12: Flexura cólica derecha
+13: Omento mayor
+20: Ligamento gastrocólico
+22+23: Lóbulo caudado del hígado
+24+25: Fundus gástrico
+26+27+28: Vestíbulo de la bolsa omental
+29: Cabeza del páncreas
+30+31: Curvatura menor del estómago
+32+33: Cuerpo del estómago
+34: Diafragma
+35+36+37: Curvatura mayor del estómago con vasos gastroomentales

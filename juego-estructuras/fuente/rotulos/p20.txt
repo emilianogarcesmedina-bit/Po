@@ -1,0 +1,14 @@
+# Tórax: corte transversal (cavidad torácica sobre el diafragma)
+0: Pericardio parietal
+1: Costillas
+2: Aorta torácica
+3: Pleura mediastínica
+12: Esternón
+13: Pericardio fibroso
+14: Pleura diafragmática
+15: Vena cava inferior
+16: Diafragma
+17: Esófago
+18: Pleura costal
+19: Vértebra torácica
+20: Médula espinal

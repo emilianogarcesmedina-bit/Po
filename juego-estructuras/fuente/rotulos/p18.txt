@@ -1,0 +1,21 @@
+# Pulmones: caras mediales (hilios pulmonares)
+1: Surco de la vena ácigos
+2: Lóbulo superior del pulmón derecho
+3+4: Ramas de la arteria pulmonar
+5: Bronquios
+7+8: Venas pulmonares derechas
+10: Ligamento pulmonar
+12: Cara diafragmática
+22+24: Fisura horizontal del pulmón
+19+20: Surco de la arteria subclavia
+21: Lóbulo superior
+23+25: Surco del arco de la aorta
+26+27: Arteria pulmonar
+28+29: Ramas de venas pulmonares
+30+31: Bronquios lobares izquierdos
+32+33+34+35: Ramas de las venas pulmonares
+36+37: Impresión cardíaca
+38: Língula del pulmón izquierdo
+39+40: Surco del esófago
+41: Lóbulo inferior
+42: Fisura oblicua

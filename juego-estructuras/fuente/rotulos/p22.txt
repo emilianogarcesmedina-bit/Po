@@ -1,0 +1,15 @@
+# Cavidades torácica y abdominal abiertas (situs)
+[310,303,360,72]: Lóbulo medio del pulmón derecho
+1: Apófisis xifoides
+2: Arco costal
+3: Ligamento (falciforme)
+4: Lóbulo cuadrado del hígado
+5: Arco costal
+13: Lóbulo superior del pulmón izquierdo
+14+15: Corazón
+16: Diafragma
+18: Lóbulo izquierdo del hígado
+20.1: Ligamento redondo del hígado
+20.2: Estómago
+22: Ligamento gastrocólico
+23: Colon transverso

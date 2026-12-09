@@ -1,0 +1,31 @@
+# Pared torácica anterior: cara interna y vasos
+1: Vena yugular interna derecha
+2: Músculo omohioideo
+3+4: Músculo esternohioideo y vena yugular externa
+5: Clavícula
+6: Arteria toracoacromial
+7: Vena subclavia derecha
+8: Músculo pectoral mayor
+10: Músculo intercostal externo
+12: Músculo pectoral menor
+15: Cuerpo del esternón
+19+21: Arteria y vena mamaria interna derecha
+20+23: Fascículos del músculo transverso del tórax
+25+26: Músculo serrato anterior
+28: Músculos intercostales externos
+30: Arco costal
+33+34: Músculo oblicuo externo del abdomen
+[302,1115,300,92]: Lámina anterior de la vaina del músculo recto del abdomen
+39+41: Músculo esternocleidomastoideo
+42.1: Vena yugular interna izquierda
+42.2: Arteria transversa del cuello
+43: Plexo braquial
+44: Nervio vago
+45: Vena axilar izquierda
+46+47: Arteria y vena mamaria interna izquierda
+48: Costillas y caja torácica
+[1700,670,95,38]+51: Pleura costal
+52: Apófisis xifoides
+55: Arteria epigástrica superior
+56: Diafragma
+57: Músculo recto del abdomen

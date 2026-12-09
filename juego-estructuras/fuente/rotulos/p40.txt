@@ -1,0 +1,17 @@
+# Vejiga y uretra femeninas: corte frontal
+0+1: Capa muscular de la vejiga urinaria
+2+3: Pliegues de la mucosa de la vejiga urinaria
+4: Orificio ureteral derecho
+6+5: Pliegue interuretérico
+7: Orificio interno de la uretra
+8: Plexo venoso vesicouterino
+9: Uretra
+10: Pubis
+11: Orificio externo de la uretra
+12+14: Vestíbulo de la vagina
+24: Orificio ureteral izquierdo
+[1655,482,212,30]: Trígono vesical
+27: Músculo obturador interno
+28: Músculo elevador del ano
+29+30: Bulbo del vestíbulo de la vagina
+31: Labio menor izquierdo

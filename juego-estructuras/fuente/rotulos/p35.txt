@@ -1,0 +1,22 @@
+# Órganos genitales masculinos in situ (vista posterior)
+1: Uréter
+3: Conducto deferente
+4: Vesícula seminal
+5: Ampolla del conducto deferente
+6: Conducto eyaculador
+7: Próstata
+8: Uretra membranosa
+9: Uretra membranosa
+10: Bulbo del pene
+12: Pene
+[338,1173,284,38]: Glande del pene
+22: Vejiga urinaria
+23: Músculo elevador del ano
+24: Músculo obturador interno
+25: Hueso coxal
+26: Ligamento puboprostático
+27: Cuerpo esponjoso del pene
+28: Cabeza del epidídimo
+29+30: Porción inicial del conducto deferente
+31: Testículo
+32: Cola del epidídimo

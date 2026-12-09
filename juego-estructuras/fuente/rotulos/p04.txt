@@ -1,0 +1,13 @@
+# Pared anterior del tórax y abdomen: plano superficial
+1+2: Músculo pectoral mayor
+3+4+5: Ramos cutáneos anteriores de nervios intercostales
+6+7: Músculo oblicuo externo del abdomen
+8+10: Ramos cutáneos laterales de nervios intercostales
+[352,1083,276,68]: Ombligo y anillo umbilical
+16: Clavícula
+17: Vena cefálica
+18: Músculo serrato anterior
+19: Línea alba
+20+21+22: Vaina del músculo recto del abdomen
+23+24: Ramos cutáneos anteriores de nervios intercostales
+25: Ligamento inguinal

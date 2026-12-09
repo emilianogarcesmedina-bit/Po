@@ -1,0 +1,29 @@
+# Tórax abierto: pulmones, corazón y grandes vasos
+0: Glándula tiroides
+1: Nervio frénico y músculo escaleno anterior
+2: Nervio vago y vena yugular interna
+4: Clavícula
+5: Plexo braquial y arteria subclavia
+8: Vena subclavia derecha
+9.1: Arteria torácica interna (mamaria interna)
+9.2+10: Tronco braquiocefálico y vena braquiocefálica derecha
+11+13: Vena cava superior y vena tímica
+14: Nervio frénico derecho
+15: Seno transverso del pericardio (seccionado)
+16: Orejuela derecha
+17.1+17.2: Lóbulo medio del pulmón derecho
+17.3: Ventrículo derecho
+18+19: Borde del corte del pericardio
+20: Diafragma
+30: Vena yugular interna
+31: Tráquea
+32: Nervio laríngeo
+34+36: Arteria carótida común y nervio vago
+37: Vena braquiocefálica izquierda y vena tiroidea inferior
+38+40: Arteria y vena mamaria interna
+41+42: Borde superior del saco pericárdico
+43: Aorta ascendente
+44+45: Tronco pulmonar
+46+47+48: Nervio frénico izquierdo y arteria y vena pericardiofrénica izquierda
+49: Lóbulo superior del pulmón izquierdo
+50: Ventrículo izquierdo

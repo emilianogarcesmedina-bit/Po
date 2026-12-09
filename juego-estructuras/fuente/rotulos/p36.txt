@@ -1,0 +1,13 @@
+# Región inguinal y escroto: cordón espermático y testículo
+0: Nervio ilioinguinal
+2+3: Ligamento inguinal
+4: Nervio cutáneo femoral lateral
+[22,310,208,36]+[282,303,132,36]: Anillo inguinal profundo
+8: Arteria y vena femorales
+9+10: Conducto deferente y arteria testicular
+11: Hiato safeno
+12: Vena safena mayor
+13: Plexo pampiniforme
+14: Epidídimo
+15+[305,1092,140,40]: Testículo con túnica albugínea
+19: Glande del pene

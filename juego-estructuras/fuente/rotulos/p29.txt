@@ -1,0 +1,22 @@
+# Pelvis masculina: corte sagital medio
+1: Colon sigmoide
+2: Ampolla rectal
+3: Ampolla del conducto deferente
+4+5.1: Músculo esfínter externo del ano
+5.2: Músculo esfínter interno del ano
+6: Conducto anal
+7+8.1: Músculo esfínter interno del ano
+8.2: Músculo esfínter externo del ano
+9: Bulbo del pene
+10: Testículo
+17: Ligamento umbilical medio
+[1622,560,92,40]: Vejiga urinaria
+[1610,622,432,34]+[1610,656,95,26]: Esfínter y orificio interno de la uretra
+[1605,680,240,34]: Sínfisis del pubis
+[1605,714,230,32]: Uretra prostática
+[1615,746,112,34]: Próstata
+[1605,785,437,34]+28: Uretra membranosa y esfínter externo de la uretra
+29: Cuerpo cavernoso del pene
+30+31: Cuerpo esponjoso del pene
+32: Prepucio del pene
+33: Glande del pene

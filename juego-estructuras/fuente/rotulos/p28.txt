@@ -1,0 +1,30 @@
+# Pared posterior del tórax y abdomen: sistema nervioso autónomo
+2: Nervio vago derecho
+3+4.1: Arteria subclavia derecha
+4.2: Esófago
+6: Arco de la aorta
+7: Tronco simpático
+8: Nervio intercostal
+9: Nervio esplácnico mayor
+10+11: Porción abdominal del esófago y tronco vagal
+12: Tronco y ganglios celíacos
+13: Nervio esplácnico mayor
+14: Arteria y ganglio mesentéricos superiores
+16: Tronco simpático
+17+18: Músculo psoas mayor y nervio genitofemoral
+19+21: Arteria ilíaca común
+23+26: Plexo y ganglio hipogástricos superiores
+29: Nervio vago izquierdo
+30: Plexo braquial
+31: Arteria subclavia izquierda
+32: Nervio laríngeo recurrente izquierdo
+33: Nervio cardíaco cervical inferior
+34: Nervio laríngeo recurrente izquierdo
+35: Aorta torácica
+36: Plexo esofágico
+37: Vena ácigos
+38: Diafragma
+39: Arteria esplénica
+40: Arteria renal y plexo renal izquierdo
+41: Ganglio y arteria mesentérica inferiores
+42: Arteria ilíaca externa izquierda

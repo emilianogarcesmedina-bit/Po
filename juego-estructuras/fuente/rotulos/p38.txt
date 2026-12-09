@@ -1,0 +1,17 @@
+# Periné masculino: músculos superficiales
+0: Glande del pene
+1: Cuerpo esponjoso del pene
+2: Cuerpo cavernoso del pene
+3: Músculo grácil
+4: Músculos aductores
+5+6: Músculo isquiocavernoso cubriendo el pilar del pene
+7: Cuerpo perineal
+9: Músculo glúteo mayor
+11: Cóccix
+30: Músculo bulboesponjoso
+32+34: Músculo transverso profundo del periné
+35+37: Músculo transverso superficial del periné
+38: Ano
+39+40: Músculo esfínter externo del ano
+41: Músculo elevador del ano
+42: Ligamento anococcígeo

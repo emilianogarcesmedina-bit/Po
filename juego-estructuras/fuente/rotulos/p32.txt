@@ -1,0 +1,17 @@
+# Páncreas, duodeno y vías biliares (vista anterior)
+0: Hígado
+1: Arteria hepática propia
+2: Conducto cístico
+3: Vesícula biliar
+4+5+6: Papila duodenal menor y conducto pancreático accesorio
+7: Papila duodenal mayor y conducto pancreático
+8: Duodeno
+15: Bazo
+16: Estómago
+17+18: Arteria esplénica
+19: Cola del páncreas
+20+21+22+23: Páncreas: conducto pancreático y cuerpo
+24: Riñón
+25+26: Conducto colédoco
+27+28+29+30: Arteria y vena mesentéricas superiores
+31: Uréter

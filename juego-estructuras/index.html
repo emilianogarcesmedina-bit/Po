@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de estructuras</title>
+<meta name="claude:search" content="Juego de estudio de anatomía sobre láminas de atlas con rótulos tapados. El juego señala una estructura y pide su nombre (opciones o escrito), o da un nombre y pide tocar el rótulo correcto; también hay un modo para explorar y destapar rótulos. Parecido a un examen práctico de anatomía o a tarjetas de estudio con imágenes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, clear and quick, a little game-like
+   IDEA the practical exam of a dissection lab: plates with paper tags taped over the names
+   PICTURE the atlas plate itself, large, with paper tags over each label; the pointed one glows blue
+   COLOUR white plate ground, arterial red header band, venous blue target, green and red for answers
+   TYPE Archivo 800 for titles and the asked name, Archivo for everything else
+   LAYOUT laptop: plate left, question panel right; phone: title, plate, then the question panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181b,#eceef0);--mut:light-dark(#5b6168,#a0a7ae);--band:light-dark(#8e1730,#5e0f21);--blue:light-dark(#1d4ed8,#5b8cff);--ok:light-dark(#127a3a,#4ade80);--bad:light-dark(#c0262d,#ff7a7a);--pan:light-dark(#f4f5f7,#1b1e21);--line:light-dark(#dfe2e6,#30353a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:14px max(3vw,16px) 12px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.top h1{margin:0;font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.05;letter-spacing:-.02em;margin-right:auto}
+.top h1 small{display:block;font-weight:400;font-size:14px;letter-spacing:0;opacity:.85;margin-top:4px}
+.modes{display:flex;background:rgba(0,0,0,.25);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.modes button{border:0;background:none;color:#fff;padding:9px 14px;border-radius:9px;cursor:pointer;min-height:44px;font-weight:600}
+.modes button[aria-pressed=true]{background:#fff;color:#8e1730}
+.modes button:focus-visible,.btn:focus-visible,.cv:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.picks select{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);color:#fff;padding:0 10px;font-size:16px;max-width:100%}
+.picks select option,.picks select optgroup{color:#16181b;background:#fff}
+#scope{width:min(360px,100%)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:16px max(3vw,16px);max-width:1500px;margin:0 auto;align-items:start}
+.stagebar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#prompt{flex:1;font-size:18px;line-height:1.25}
+#prompt b{font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em;display:block}
+.zoom{display:flex;gap:4px;align-items:center;flex:none}
+.zoom span{font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center;font-size:14px;color:var(--mut)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mut)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.vp{overflow:auto;max-height:calc(100svh - 200px);border-radius:14px;background:#fff;border:1px solid var(--line);overscroll-behavior:contain}
+.plate{position:relative;width:100%}
+.plate img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.cv{position:absolute;border:1px solid #bdb5a3;background:#fbf7ec;border-radius:3px;padding:0;cursor:pointer;transition:background .15s,box-shadow .15s}
+.cv::after{content:"";position:absolute;inset:-7px -3px}
+.cv:hover{background:#f3ecd8}
+.cv.on{background:transparent;border-color:rgba(29,78,216,.5)}
+.cv.tg{background:var(--blue);border-color:#0b2a8a;box-shadow:0 0 0 3px rgba(29,78,216,.35);animation:pulse 1.2s ease-in-out infinite}
+.cv.ok{background:transparent;border:2px solid #16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.3);animation:none}
+.cv.no{background:rgba(220,38,38,.18);border:2px solid #dc2626;animation:shake .35s}
+.cv.miss{background:transparent;border:2px solid #dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.25);animation:none}
+.cv.hl{box-shadow:0 0 0 4px #f59e0b}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(29,78,216,.15)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.cv{animation:none!important;transition:none}}
+.cap{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.cap .nav{display:flex;gap:6px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:12px}
+.panel h2{margin:0 0 6px;font-size:20px;line-height:1.2}
+.panel p{margin:6px 0}
+.stats{display:flex;gap:14px;font-size:14px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;padding:10px 12px;line-height:1.3;min-height:48px;display:flex;gap:10px;align-items:center}
+.opt kbd{flex:none;width:24px;height:24px;border-radius:6px;background:var(--pan);border:1px solid var(--line);display:grid;place-items:center;font:600 13px Archivo,sans-serif}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.typed{display:flex;gap:8px;margin:12px 0}
+.typed input{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.35}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg));color:var(--ink);border:1px solid var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 13%,var(--bg));border:1px solid var(--bad)}
+.fb.info{background:var(--bg);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;padding:6px 0;font-weight:600;min-height:36px}
+.names{list-style:none;margin:12px 0 0;padding:0;max-height:52svh;overflow:auto;border-top:1px solid var(--line)}
+.names li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;cursor:pointer;line-height:1.3;min-height:44px}
+.names li button:hover,.names li button.act{background:var(--bg)}
+.big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.misses{margin:8px 0;padding-left:20px;max-height:34svh;overflow:auto}
+.misses li{margin:3px 0}
+.misses small{color:var(--mut)}
+.muted{color:var(--mut);font-size:14px}
+footer{padding:8px max(3vw,16px) 28px;color:var(--mut);font-size:13px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){.game{grid-template-columns:minmax(0,1fr)}.panel{position:static}.vp{max-height:62svh}.names{max-height:none}}
+@media (max-width:600px){.vp{max-height:48svh}.top{padding-block:12px}.modes{width:100%}.modes button{flex:1;padding:8px 6px;font-size:15px}.picks{width:100%}.picks select{flex:1}#prompt{font-size:16px}.game{padding-top:12px;gap:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Atlas de estructuras<small id="sub">Láminas con rótulos tapados</small></h1>
+  <div class="modes" role="group" aria-label="Modo de juego">
+    <button data-m="id" aria-pressed="true">Te señalo</button>
+    <button data-m="loc" aria-pressed="false">Tú señalas</button>
+    <button data-m="exp" aria-pressed="false">Explorar</button>
+  </div>
+  <div class="picks">
+    <select id="scope" aria-label="Láminas"></select>
+    <select id="len" aria-label="Número de preguntas">
+      <option value="10">10 preguntas</option>
+      <option value="20">20 preguntas</option>
+      <option value="0" selected>Todas</option>
+    </select>
+  </div>
+</header>
+<main class="game">
+  <section class="stage" aria-label="Lámina">
+    <div class="stagebar">
+      <div id="prompt" aria-live="polite">Cargando láminas…</div>
+      <div class="zoom">
+        <button class="btn" id="zout" aria-label="Alejar">−</button>
+        <span id="zval">100%</span>
+        <button class="btn" id="zin" aria-label="Acercar">+</button>
+      </div>
+    </div>
+    <div class="vp" id="vp"><div class="plate" id="plate"><img id="img" alt=""><div id="covers"></div></div></div>
+    <div class="cap"><span id="cap"></span><span class="nav" id="pnav"></span></div>
+  </section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+<footer>Láminas del PDF que subiste (Rohen, Yokochi y Lütjen-Drecoll, <i>Atlas de anatomía humana</i>, 9.ª ed., 2021), con los rótulos escritos a mano tapados. Los nombres se transcribieron de esos rótulos y se unificó la ortografía. La lámina 17 no se incluye porque no tiene nombres escritos. Atajos: 1–4 eligen opción, Enter pasa a la siguiente.</footer>
+<script src="data.js"></script>
+<script>
+{
+const A = window.ATLAS;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ZOOMS = [1, 1.5, 2, 3];
+const store = { get(){ try { return JSON.parse(localStorage.getItem('atlas-juego') || '{}'); } catch(e) { return {}; } },
+  set(v){ try { localStorage.setItem('atlas-juego', JSON.stringify(v)); } catch(e) {} } };
+const S = { mode:'id', scope:'p1', len:0, typed:false, zoom: innerWidth < 700 ? 2 : 1,
+  queue:[], qi:0, right:0, wrong:0, streak:0, misses:[], answered:false, tries:0, page:null, expIdx:0, revealed:new Set() };
+
+/* ---------- name matching (accents, case and leading type word optional) ---------- */
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(de|del|la|el|los|las|y|e|al)\b/g,' ').replace(/\s+/g,' ').trim();
+const TYPE = /^(musculos?|arterias?|venas?|nervios?|ligamentos?|ramos?|tronco|plexo|glandula|organo) /;
+function lev(a, b){ const m = a.length, n = b.length; if (!m || !n) return m || n; let p = Array.from({length:n+1}, (_, j) => j);
+  for (let i = 1; i <= m; i++){ const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); p = c; } return p[n]; }
+const sim = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+function variants(name){ const v = new Set(); const base = name.replace(/\([^)]*\)/g, ' ');
+  [name, base, ...(name.match(/\(([^)]*)\)/g) || []).map(x => x.slice(1, -1))].forEach(x => { const n = norm(x); if (n) { v.add(n); v.add(n.replace(TYPE, '')); } });
+  return [...v].filter(Boolean); }
+function matchScore(input, name){ const u = norm(input); if (!u) return 0; return Math.max(...variants(name).map(v => sim(u, v))); }
+
+/* ---------- scope ---------- */
+const pagesById = Object.fromEntries(A.pages.map(p => [p.n, p]));
+function scopePages(){ if (S.scope === 'all') return A.pages; if (S.scope.startsWith('s:')) return A.pages.filter(p => p.section === S.scope.slice(2)); return [pagesById[+S.scope.slice(1)] || A.pages[0]]; }
+function buildScope(){ let h = '<option value="all">Todas las láminas (mezcladas)</option>';
+  A.sections.forEach(sec => { h += `<optgroup label="${esc(sec)}"><option value="s:${esc(sec)}">Toda la sección: ${esc(sec)}</option>`;
+    A.pages.filter(p => p.section === sec).forEach(p => { h += `<option value="p${p.n}">${p.n}. ${esc(p.title)}</option>`; }); h += '</optgroup>'; });
+  $('#scope').innerHTML = h; }
+const total = A.pages.reduce((s, p) => s + p.labels.length, 0);
+$('#sub').textContent = `${A.pages.length} láminas · ${total} rótulos para practicar`;
+
+/* ---------- plate ---------- */
+let pending = null;
+function showPage(p, after){ const img = $('#img');
+  const draw = () => { $('#plate').style.width = (S.zoom * 100) + '%'; drawCovers(); after && after(); };
+  $('#cap').textContent = `Lámina ${p.n} · ${p.title}`;
+  if (S.page === p) { draw(); return; }
+  S.page = p; S.revealed = new Set(); $('#covers').innerHTML = '';
+  pending = p; img.onload = () => { if (pending === p) draw(); }; img.alt = p.title; img.src = p.img;
+  if (img.complete && img.naturalWidth) draw(); }
+function drawCovers(){ const p = S.page; let h = '';
+  p.labels.forEach((L, i) => L.rects.forEach(r => { h += `<button class="cv" data-i="${i}" aria-label="Rótulo ${i + 1}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></button>`; }));
+  $('#covers').innerHTML = h; paint(); }
+function setCls(i, cls){ document.querySelectorAll(`.cv[data-i="${i}"]`).forEach(b => { b.className = 'cv ' + cls; }); }
+function paint(){ const p = S.page; if (!p) return; const q = S.queue[S.qi];
+  p.labels.forEach((L, i) => setCls(i, S.revealed.has(i) ? 'on' : ''));
+  if (S.mode === 'id' && q && q.page === p) { if (!S.answered) setCls(q.i, 'tg'); else setCls(q.i, q.ok ? 'ok' : 'miss'); }
+  if (S.mode === 'loc' && q && q.page === p && S.answered) q.idx.forEach(i => setCls(i, q.ok ? 'ok' : 'miss'));
+  if (S.mode === 'exp' && S.hl != null) document.querySelectorAll(`.cv[data-i="${S.hl}"]`).forEach(b => b.classList.add('hl')); }
+function scrollToLabel(i){ const b = document.querySelector(`.cv[data-i="${i}"]`); const vp = $('#vp'); if (!b || S.zoom === 1) return;
+  vp.scrollTo({ left: b.offsetLeft - vp.clientWidth / 2 + b.offsetWidth / 2, top: b.offsetTop - vp.clientHeight / 2, behavior: 'smooth' }); }
+function setZoom(z){ S.zoom = z; $('#zval').textContent = Math.round(z * 100) + '%'; $('#plate').style.width = (z * 100) + '%';
+  $('#zout').disabled = z === ZOOMS[0]; $('#zin').disabled = z === ZOOMS[ZOOMS.length - 1]; save();
+  const q = S.queue[S.qi]; if (S.mode === 'id' && q) scrollToLabel(q.i); }
+
+/* ---------- rounds ---------- */
+function newRound(items){ const pages = scopePages(); let q = [];
+  if (items) q = items.map(x => ({ ...x, ok:null }));
+  else pages.forEach(p => { const byName = {}; p.labels.forEach((L, i) => (byName[L.name] = byName[L.name] || []).push(i));
+    Object.entries(byName).forEach(([name, idx]) => q.push({ page:p, name, idx, i: idx[Math.floor(Math.random() * idx.length)], ok:null })); });
+  q = shuffle(q); if (!items && S.len) q = q.slice(0, S.len);
+  Object.assign(S, { queue:q, qi:0, right:0, wrong:0, streak:0, misses:[], answered:false, tries:0 }); ask(); }
+function options(q){ const same = [...new Set(q.page.labels.map(L => L.name))].filter(n => n !== q.name);
+  const first = norm(q.name).split(' ')[0]; const near = shuffle(same.filter(n => norm(n).split(' ')[0] === first)); const rest = shuffle(same.filter(n => !near.includes(n)));
+  let pick = [...near.slice(0, 2), ...rest].slice(0, 3);
+  if (pick.length < 3) { const pool = shuffle([...new Set(A.pages.filter(p => p.section === q.page.section).flatMap(p => p.labels.map(L => L.name)))]).filter(n => n !== q.name && !pick.includes(n)); pick = pick.concat(pool).slice(0, 3); }
+  return shuffle([q.name, ...pick]); }
+function stats(){ const n = S.queue.length; return `<div class="stats"><span>Pregunta <b>${Math.min(S.qi + 1, n)}/${n}</b></span><span>Aciertos <b>${S.right}</b></span><span>Fallos <b>${S.wrong}</b></span>${S.streak > 2 ? `<span>Racha <b>${S.streak}</b></span>` : ''}</div><div class="bar"><i style="width:${n ? (S.qi / n * 100) : 0}%"></i></div>`; }
+function ask(){ const q = S.queue[S.qi]; if (!q) return finish(); S.answered = false; S.tries = 0;
+  if (S.mode === 'id') {
+    $('#prompt').innerHTML = '<b>¿Qué señala el rótulo azul?</b>';
+    const opts = options(q); q.opts = opts;
+    $('#panel').innerHTML = stats() + `<h2>Nombra la estructura</h2><p class="muted">Sigue la línea que sale del rótulo azul.</p>` +
+      (S.typed ? `<form class="typed" id="tf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe el nombre" aria-label="Tu respuesta"><button class="btn main">Comprobar</button></form>`
+               : `<div class="opts">${opts.map((o, k) => `<button class="btn opt" data-o="${k}"><kbd>${k + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`) +
+      `<div id="fb"></div><div class="row"><button class="link" id="tog">${S.typed ? 'Usar opciones' : 'Prefiero escribir la respuesta'}</button><span class="grow"></span><button class="btn" id="skip">No lo sé</button></div>`;
+    showPage(q.page, () => scrollToLabel(q.i));
+    if (S.typed) setTimeout(() => $('#ans') && $('#ans').focus({ preventScroll:true }), 50);
+  } else {
+    $('#prompt').innerHTML = `Toca el rótulo de:<b>${esc(q.name)}</b>`;
+    $('#panel').innerHTML = stats() + `<h2>Busca: ${esc(q.name)}</h2><p class="muted">Toca el recuadro que tapa ese nombre en la lámina.${S.zoom === 1 && innerWidth < 700 ? ' Usa + para acercar.' : ''}</p><div id="fb"></div><div class="row"><span class="grow"></span><button class="btn" id="skip">Mostrar</button></div>`;
+    showPage(q.page);
+  }
+  save(); }
+function result(ok, msg){ const q = S.queue[S.qi]; q.ok = ok; S.answered = true;
+  if (ok) { S.right++; S.streak++; } else { S.wrong++; S.streak = 0; S.misses.push(q); }
+  (S.mode === 'id' ? [q.i] : q.idx).forEach(i => S.revealed.add(i)); paint();
+  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${msg}</div>`;
+  const row = document.querySelector('#panel .row'); row.innerHTML = `<span class="muted grow">Se destapó el rótulo original.</span><button class="btn main" id="next">${S.qi + 1 < S.queue.length ? 'Siguiente' : 'Ver resultado'}</button>`;
+  $('#next').focus({ preventScroll:true }); }
+function answerId(text, btn){ if (S.answered) return; const q = S.queue[S.qi]; const sc = matchScore(text, q.name); const ok = sc >= 0.82;
+  if (btn) document.querySelectorAll('.opt').forEach(b => { const t = q.opts[+b.dataset.o]; if (t === q.name) b.classList.add('good'); else if (b === btn) b.classList.add('bad'); b.disabled = true; });
+  if (ok) result(true, sc > 0.97 ? `Correcto: <b>${esc(q.name)}</b>` : `Correcto. Se escribe: <b>${esc(q.name)}</b>`);
+  else result(false, `${text ? `Escribiste «${esc(text)}». ` : ''}Era: <b>${esc(q.name)}</b>`); }
+function tapLoc(i){ const q = S.queue[S.qi]; if (S.answered) return;
+  if (q.idx.includes(i)) { result(S.tries === 0, S.tries === 0 ? `¡Bien! <b>${esc(q.name)}</b>` : `Al segundo intento. <b>${esc(q.name)}</b> estaba ahí.`); if (S.tries) { setCls(i, 'ok'); } return; }
+  S.tries++; setCls(i, 'no'); const other = q.page.labels[i].name;
+  setTimeout(() => { if (!S.answered) setCls(i, S.revealed.has(i) ? 'on' : ''); }, 900);
+  if (S.tries >= 2) { result(false, `Ese rótulo era «${esc(other)}». El correcto quedó marcado en rojo.`); }
+  else $('#fb').innerHTML = `<div class="fb info">Ese rótulo es «${esc(other)}». Prueba otra vez.</div>`; }
+function finish(){ const n = S.queue.length, pct = n ? Math.round(S.right / n * 100) : 0;
+  $('#prompt').innerHTML = '<b>Ronda terminada</b>'; S.page && paint();
+  const ms = S.misses;
+  $('#panel').innerHTML = `<h2>Resultado</h2><div class="big">${pct}%</div><p>${S.right} de ${n} al primer intento.</p>` +
+    (ms.length ? `<p class="muted">Para repasar:</p><ol class="misses">${ms.map(q => `<li>${esc(q.name)} <small>· lám. ${q.page.n}</small></li>`).join('')}</ol>` : `<p>Sin fallos. Prueba otra sección o el otro modo.</p>`) +
+    `<div class="row">${ms.length ? '<button class="btn main" id="redo">Repasar fallos</button>' : ''}<button class="btn" id="again">Nueva ronda</button></div>`;
+  save(); }
+
+/* ---------- explore ---------- */
+function explore(){ const pages = scopePages(); S.expIdx = Math.min(S.expIdx, pages.length - 1); const p = pages[S.expIdx]; S.hl = null;
+  $('#prompt').innerHTML = '<b>Toca un rótulo para destaparlo</b>';
+  showPage(p, () => { S.revealed = new Set(); paint(); });
+  const names = p.labels.map((L, i) => ({ n:L.name, i })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  $('#panel').innerHTML = `<h2>Lámina ${p.n}</h2><p class="muted">${esc(p.title)} · ${p.labels.length} rótulos</p><div class="row"><button class="btn" id="all">Destapar todo</button><button class="btn" id="none">Tapar todo</button></div><ul class="names">${names.map(x => `<li><button data-n="${x.i}">${esc(x.n)}</button></li>`).join('')}</ul>`;
+  save(); }
+function pageNav(){ const pages = scopePages(); const show = S.mode === 'exp' && pages.length > 1;
+  $('#pnav').innerHTML = show ? `<button class="btn" id="prev" ${S.expIdx ? '' : 'disabled'}>Anterior</button><button class="btn" id="nextp" ${S.expIdx < pages.length - 1 ? '' : 'disabled'}>Siguiente lámina</button>` : ''; }
+
+/* ---------- wiring ---------- */
+function start(){ document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.mode)));
+  $('#len').disabled = S.mode === 'exp'; pageNav(); if (S.mode === 'exp') explore(); else newRound(); }
+function save(){ store.set({ mode:S.mode, scope:S.scope, len:S.len, typed:S.typed, zoom:S.zoom }); }
+document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.m; S.expIdx = 0; start(); });
+$('#scope').addEventListener('change', e => { S.scope = e.target.value; S.expIdx = 0; start(); });
+$('#len').addEventListener('change', e => { S.len = +e.target.value; start(); });
+$('#zin').addEventListener('click', () => setZoom(ZOOMS[Math.min(ZOOMS.indexOf(S.zoom) + 1, ZOOMS.length - 1)]));
+$('#zout').addEventListener('click', () => setZoom(ZOOMS[Math.max(ZOOMS.indexOf(S.zoom) - 1, 0)]));
+$('#pnav').addEventListener('click', e => { if (e.target.id === 'prev') S.expIdx--; else if (e.target.id === 'nextp') S.expIdx++; else return; pageNav(); explore(); });
+$('#covers').addEventListener('click', e => { const b = e.target.closest('.cv'); if (!b) return; const i = +b.dataset.i;
+  if (S.mode === 'loc' && !S.answered) return tapLoc(i);
+  if (S.mode === 'exp') { S.revealed.has(i) ? S.revealed.delete(i) : S.revealed.add(i); S.hl = i; paint(); markList(i); return; }
+  if (S.answered || S.mode === 'exp') { S.revealed.has(i) ? S.revealed.delete(i) : S.revealed.add(i); paint(); } });
+function markList(i){ document.querySelectorAll('.names button').forEach(b => { const on = +b.dataset.n === i; b.classList.toggle('act', on); if (on) b.scrollIntoView({ block:'nearest' }); });
+  const L = S.page.labels[i]; $('#prompt').innerHTML = `<b>${esc(L.name)}</b>`; }
+$('#panel').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+  if (t.classList.contains('opt')) return answerId(S.queue[S.qi].opts[+t.dataset.o], t);
+  if (t.id === 'skip') { if (S.mode === 'id') answerId('', null); else { S.tries = 2; result(false, `Aquí está: <b>${esc(S.queue[S.qi].name)}</b>`); const q = S.queue[S.qi]; q.idx.length && scrollToLabel(q.idx[0]); } return; }
+  if (t.id === 'next') { S.qi++; ask(); const st = document.querySelector('.stage'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ block:'start', behavior:'smooth' }); return; }
+  if (t.id === 'tog') { S.typed = !S.typed; return ask(); }
+  if (t.id === 'redo') return newRound(S.misses.map(q => ({ page:q.page, name:q.name, idx:q.idx, i:q.i })));
+  if (t.id === 'again') return newRound();
+  if (t.id === 'all') { S.page.labels.forEach((L, i) => S.revealed.add(i)); return paint(); }
+  if (t.id === 'none') { S.revealed = new Set(); S.hl = null; return paint(); }
+  if (t.dataset.n != null) { const i = +t.dataset.n; S.hl = i; S.revealed.add(i); paint(); markList(i); scrollToLabel(i); } });
+$('#panel').addEventListener('submit', e => { e.preventDefault(); const v = $('#ans').value.trim(); if (v) answerId(v, null); });
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (S.mode === 'id' && !S.answered && /^[1-4]$/.test(e.key)) { const b = document.querySelector(`.opt[data-o="${+e.key - 1}"]`); b && b.click(); }
+  if (e.key === 'Enter' && S.answered && $('#next')) { e.preventDefault(); $('#next').click(); } });
+
+function boot(hot){ const saved = Object.assign({}, store.get(), hot || {});
+  if (['id', 'loc', 'exp'].includes(saved.mode)) S.mode = saved.mode;
+  buildScope();
+  if (saved.scope && [...$('#scope').options].some(o => o.value === saved.scope)) S.scope = saved.scope;
+  $('#scope').value = S.scope;
+  if ([0, 10, 20].includes(saved.len)) S.len = saved.len; $('#len').value = String(S.len);
+  S.typed = !!saved.typed; if (ZOOMS.includes(saved.zoom)) S.zoom = saved.zoom;
+  setZoom(S.zoom); start(); }
+window.claude?.hot?.snapshot?.(() => ({ mode:S.mode, scope:S.scope, len:S.len, typed:S.typed, zoom:S.zoom }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

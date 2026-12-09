@@ -1,0 +1,29 @@
+# Espalda: plano superficial (músculos y nervios cutáneos)
+1: Vientre occipital del músculo occipitofrontal
+2+3: Músculo esplenio de la cabeza
+4: Músculo trapecio
+7+9: Ramos cutáneos de ramos posteriores de nervios espinales
+10: Borde medial de la escápula
+11: Músculo romboides mayor
+12: Músculo dorsal ancho
+13+14: Ramos cutáneos laterales de ramos posteriores de nervios espinales
+15: Fascia toracolumbar
+[560,833,282,30]+[560,862,112,30]: Músculo oblicuo externo del abdomen
+[678,862,182,44]: Cresta ilíaca
+17+18: Última vértebra coccígea
+19: Ano
+28: Nervio occipital mayor
+30: Nervio occipital tercero
+31.1: Nervio occipital menor
+31.2: Ramos cutáneos del plexo cervical
+31.3: Músculo elevador de la escápula
+32: Músculo deltoides
+33: Músculos romboides mayor y menor
+34: Nervio cutáneo braquial lateral superior
+35: Músculo redondo mayor
+38+39: Músculo iliocostal torácico
+41+42: Músculo serrato posterior inferior
+44: Nervios clúneos superiores
+45: Nervios clúneos medios
+46: Nervios clúneos inferiores
+48: Nervio cutáneo femoral posterior

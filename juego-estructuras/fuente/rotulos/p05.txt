@@ -1,0 +1,17 @@
+# Pared abdominal anterior: vaina de los rectos
+1: Músculo recto del abdomen
+2+3: Músculo oblicuo externo del abdomen
+5+6+7: Lámina posterior de la vaina del músculo recto del abdomen
+8: Músculo oblicuo interno del abdomen
+11: Línea arqueada (arco de Douglas)
+12: Ligamento inguinal
+13+[360,1085,356,40]+[330,1122,386,38]: Arteria y vena epigástricas inferiores y músculo recto del abdomen
+19: Arco costal
+20+21: Línea alba
+24: Anillo umbilical
+29: Intersección tendinosa
+30: Músculo oblicuo interno del abdomen
+31: Nervio iliohipogástrico
+32: Nervio ilioinguinal
+33: Músculo piramidal
+34: Cordón espermático
