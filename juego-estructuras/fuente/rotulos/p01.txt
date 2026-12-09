@@ -1,29 +1,28 @@
 # Espalda: plano superficial (músculos y nervios cutáneos)
 1: Vientre occipital del músculo occipitofrontal
-2+3: Músculo esplenio de la cabeza
+2: Músculo esplenio de la cabeza
 4: Músculo trapecio
-7+9: Ramos cutáneos de ramos posteriores de nervios espinales
-10: Borde medial de la escápula
-11: Músculo romboides mayor
-12: Músculo dorsal ancho
-13+14: Ramos cutáneos laterales de ramos posteriores de nervios espinales
-15: Fascia toracolumbar
-[560,833,282,30]+[560,862,112,30]: Músculo oblicuo externo del abdomen
-[678,862,182,44]: Cresta ilíaca
-17+18: Última vértebra coccígea
-19: Ano
-28: Nervio occipital mayor
-30: Nervio occipital tercero
-31.1: Nervio occipital menor
-31.2: Ramos cutáneos del plexo cervical
-31.3: Músculo elevador de la escápula
-32: Músculo deltoides
-33: Músculos romboides mayor y menor
-34: Nervio cutáneo braquial lateral superior
-35: Músculo redondo mayor
-38+39: Músculo iliocostal torácico
-41+42: Músculo serrato posterior inferior
-44: Nervios clúneos superiores
-45: Nervios clúneos medios
-46: Nervios clúneos inferiores
-48: Nervio cutáneo femoral posterior
+5+6: Ramos cutáneos mediales de los ramos dorsales de los nervios espinales
+7: Borde medial de la escápula
+8+9: Músculo romboides mayor
+10: Músculo dorsal ancho
+12+13: Ramos cutáneos mediales de los ramos dorsales de los nervios espinales
+14: Fascia toracolumbar
+16: Músculo oblicuo externo del abdomen
+[684,940,74,36]+[708,976,76,34]: Cresta ilíaca
+18: Nervio occipital mayor
+19: Nervio occipital menor
+21: Ramos cutáneos del plexo cervical
+22: Músculo elevador de la escápula
+23: Músculo deltoides
+24: Músculos romboides mayor y menor
+26: Nervio cutáneo lateral superior del brazo (ramo del nervio axilar)
+27: Músculo redondo mayor
+28: Músculo iliocostal torácico
+29+30: Músculo serrato posterior inferior
+31: Nervios clúneos superiores
+32: Nervios clúneos medios
+33: Nervios clúneos inferiores
+34: Última vértebra coccígea
+36: Ano
+37: Nervio cutáneo femoral posterior

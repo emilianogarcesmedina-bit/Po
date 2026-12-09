@@ -1,32 +1,30 @@
-# Mediastino posterior: plexo esofágico y bronquios
-0: Nervios supraclaviculares
-1: Vena yugular interna y asa cervical
-2: Músculo omohioideo
-4: Nervio vago derecho
-5+6: Arteria subclavia derecha y nervio laríngeo recurrente derecho
-7: Vena subclavia derecha
-8: Ramo cardíaco cervical superior del nervio vago derecho
-9+10: Ramo cardíaco cervical inferior del nervio vago derecho
-11: Vena ácigos
-12: Pulmón derecho
-13+14: Arteria pulmonar derecha
-17: Venas pulmonares derechas
-19: Esófago
-20: Plexo esofágico
-21: Nervio frénico
-23+24: Vena cava inferior
-27: Pericardio
-33: Laringe (cartílago tiroides)
-34: Glándula tiroides
-35: Vena yugular interna izquierda
-36+37: Esófago y nervio laríngeo recurrente izquierdo
-38: Tráquea
-39: Nervio vago izquierdo
-40: Arco de la aorta
-41+42.1: Nervio laríngeo recurrente izquierdo
-42.2: Bifurcación traqueal
-43: Arteria pulmonar izquierda
-46: Bronquio pulmonar
-48+49: Venas pulmonares izquierdas
-50: Pulmón izquierdo
-51: Nervio frénico izquierdo
+# Órganos genitales masculinos aislados y vejiga abierta
+0: Fondo de la vejiga urinaria
+1+2: Vértice de la vejiga urinaria con uraco
+3+5: Conducto deferente
+4: Vejiga urinaria
+6: Uréter
+7: Conducto deferente
+8: Próstata
+9: Ampolla del conducto deferente
+10: Vesícula seminal
+11: Glándula bulbouretral
+12: Bulbo del pene
+13: Pilar del pene
+14: Cuerpo del pene
+15+16: Cabeza del epidídimo
+17+18: Cuerpo cavernoso del pene
+19+20: Testículo y epidídimo con sus cubiertas
+22: Testículo
+23: Glande del pene
+25: Uréter
+26: Conducto deferente
+27: Pliegue interuretérico
+28+29: Mucosa de la vejiga urinaria
+30: Vesícula seminal
+32: Trígono vesical
+33+34: Orificio uretral interno
+35: Uretra membranosa
+36: Próstata
+37: Utrículo prostático
+38: Uretra esponjosa

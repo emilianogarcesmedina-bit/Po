@@ -1,22 +1,25 @@
-# Pared torácica anterior: cara posterior (vista interna)
-0: Músculo esternocleidomastoideo
-1: Clavícula
-3: Músculo intercostal interno
-4+5: Músculo transverso del tórax
-6+7: Arterias y nervios intercostales
-8+9: Arterias y nervios intercostales
-10+[360,900,105,25]: Arteria musculofrénica
-11: Arteria y vena epigástricas superiores
-12: Diafragma
-13: Músculo recto del abdomen
-21+22: Arteria subclavia y plexo braquial
-23: Primera costilla
-24: Arteria y vena torácica interna
-25: Esternón
-26+27: Músculos intercostales íntimos
-28: Arteria y vena intercostal
-29: Apófisis xifoides
-30: Diafragma
-31: Línea alba
-32: Lámina posterior de la vaina del músculo recto del abdomen
-33: Músculo transverso del abdomen
+# Corazón: corte frontal (cuatro cavidades)
+0: Tronco braquiocefálico
+1: Vena cava superior
+2: Surco terminal
+3: Aurícula derecha
+4: Atrio derecho
+6: Válvula aórtica
+7: Cono arterioso
+8: Válvula atrioventricular derecha
+9: Músculo papilar anterior
+10+11: Miocardio del ventrículo derecho
+12: Arteria carótida común izquierda
+13: Arteria subclavia izquierda
+14: Arco de la aorta
+15: Ligamento arterioso
+16: Aorta torácica
+[1418,272,256,52]: Aorta ascendente
+[1400,326,282,56]: Vena pulmonar izquierda
+20: Tronco pulmonar
+21: Aurícula izquierda
+22: Válvula pulmonar
+23: Músculo papilar anterior con cuerdas tendinosas
+25: Tabique interventricular
+26: Miocardio del ventrículo izquierdo
+27: Músculo papilar posterior

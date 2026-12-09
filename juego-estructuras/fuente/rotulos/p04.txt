@@ -1,13 +1,32 @@
-# Pared anterior del tórax y abdomen: plano superficial
-1+2: Músculo pectoral mayor
-3+4+5: Ramos cutáneos anteriores de nervios intercostales
-6+7: Músculo oblicuo externo del abdomen
-8+10: Ramos cutáneos laterales de nervios intercostales
-[352,1083,276,68]: Ombligo y anillo umbilical
-16: Clavícula
-17: Vena cefálica
-18: Músculo serrato anterior
-19: Línea alba
-20+21+22: Vaina del músculo recto del abdomen
-23+24: Ramos cutáneos anteriores de nervios intercostales
-25: Ligamento inguinal
+# Tórax abierto: corazón con cavidades derechas abiertas
+0: Músculo omohioideo
+1: Lóbulo piramidal de la glándula tiroides
+2: Vena yugular interna
+3: Glándula tiroides
+4: Vena subclavia derecha
+5: Tronco braquiocefálico
+6: Vena braquiocefálica derecha
+8+7: Arteria torácica interna derecha
+10: Nervio frénico derecho
+11: Vena cava superior
+12: Vena pulmonar
+13: Ramos de la arteria pulmonar
+14: Aurícula derecha
+15: Pulmón derecho
+16: Atrio derecho
+17: Válvula atrioventricular derecha (tricúspide)
+18: Diafragma
+20: Nervio vago izquierdo
+21: Nervio frénico izquierdo
+22: Músculo escaleno anterior
+23: Tronco tirocervical
+25: Arteria carótida común izquierda
+27: Vértice del pulmón izquierdo
+28: Nervio laríngeo recurrente izquierdo
+29: Borde cortado del pericardio
+31: Tronco pulmonar
+32: Válvula pulmonar
+33: Nervio frénico izquierdo
+34: Cresta supraventricular
+35: Músculo papilar anterior
+36: Borde cortado del pericardio

@@ -1,24 +1,26 @@
-# Corazón: corte frontal (cuatro cavidades)
-1: Tronco braquiocefálico
-4: Vena cava superior
-5: Surco terminal
-6: Orejuela derecha
-7: Atrio derecho
-9: Válvula aórtica
-10: Tabique interventricular
-11: Válvula tricúspide
-12: Ventrículo derecho
-13+14: Miocardio del ventrículo derecho
-21: Arteria carótida común izquierda
-22: Arteria subclavia izquierda
-25: Arco de la aorta
-27: Ligamento arterioso
-29: Aorta torácica
-31: Aorta ascendente
-35: Vena pulmonar
-37.1: Tronco pulmonar
-37.2: Orejuela izquierda
-39: Válvula pulmonar
-41+42: Músculo papilar anterior del ventrículo izquierdo con cuerdas tendinosas
-43+44: Miocardio del ventrículo izquierdo
-45+46: Músculo papilar posterior del ventrículo izquierdo
+# Pelvis masculina: vista lateral (vasos, nervios y vísceras)
+0: Arteria ilíaca interna
+1: Arteria ilíaca externa
+2: Uréter
+3: Nervio obturador
+4: Arteria umbilical
+5: Vejiga urinaria
+6: Sínfisis del pubis
+7: Porción prostática de la uretra
+8: Músculo esfínter de la uretra
+9: Uretra
+10: Cuerpo cavernoso del pene
+11: Glande del pene
+12: Sacro
+14: Promontorio
+15: Plexo sacro
+16: Arteria glútea inferior
+18+17: Arteria pudenda interna
+19: Arteria obturatriz
+20: Plexo hipogástrico inferior
+21: Recto
+22: Plexo venoso prostático
+24: Próstata
+25: Conducto anal
+28+27+26: Porción esponjosa del pene
+29: Plexo pampiniforme

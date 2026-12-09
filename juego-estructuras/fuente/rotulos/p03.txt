@@ -1,8 +1,12 @@
-# Espalda: músculos profundos de la columna
-6: Músculo semiespinoso cervical
-7+8: Músculo elevador de la escápula
-9+10: Músculos elevadores de las costillas
-11: Arcos vertebrales lumbares
-12: Ligamentos supraespinosos
-13+14: Músculos intertransversos lumbares
-15+16: Músculos longísimo e iliocostal
+# Espalda: músculos profundos de la columna (transversoespinosos)
+0: Apófisis espinosa de la séptima vértebra cervical
+2: Músculo multífido
+3+4: Músculos intercostales externos
+5: Músculo semiespinoso cervical
+6: Músculo elevador de la escápula
+8: Músculos elevadores de las costillas
+9: Músculos rotadores torácicos
+10+12: Arcos vertebrales de las vértebras lumbares
+13: Ligamentos supraespinosos
+14: Músculos rotadores lumbares
+16: Músculos intertransversos lumbares

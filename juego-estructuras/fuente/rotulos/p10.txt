@@ -1,31 +1,14 @@
-# Corazón in situ con cavidades derechas abiertas
-0+1: Lóbulo piramidal de la glándula tiroides
-2: Vena yugular interna
-3: Glándula tiroides
-4: Vena subclavia derecha
-5.1: Tronco braquiocefálico
-5.2: Vena braquiocefálica derecha
-6: Arteria mamaria interna
-7: Nervio frénico derecho
-8: Vena cava superior
-9: Vena pulmonar
-10: Orejuela derecha
-11: Atrio derecho
-12: Válvula atrioventricular derecha (tricúspide)
-13: Pulmón derecho
-23: Diafragma
-25.1: Nervio vago izquierdo
-25.2: Nervio frénico izquierdo
-25.3: Músculo escaleno
-26: Plexo braquial
-27: Arteria subclavia izquierda
-28: Arteria mamaria interna izquierda
-29: Vértice del pulmón izquierdo
-30: Nervio laríngeo recurrente izquierdo
-31: Tronco pulmonar
-32: Válvula pulmonar
-33: Nervio frénico derecho
-34+35: Cresta supraventricular
-36: Músculo papilar anterior
-37: Ventrículo izquierdo
-38: Borde del corte del pericardio
+# Árbol traqueobronquial (molde)
+0: Hueso hioides
+1: Bronquio principal derecho
+3+2: Bronquio lobar superior derecho
+4: Bronquio lobar medio derecho
+6+5: Bronquio lobar inferior derecho
+7: Bronquios segmentarios
+8: Laringe
+10: Tráquea
+11: Bifurcación de la tráquea
+12: Bronquio principal izquierdo
+13: Bronquio lobar superior izquierdo
+14: Bronquio lobar inferior izquierdo
+15: Bronquios segmentarios

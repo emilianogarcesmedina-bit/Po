@@ -1,0 +1,10 @@
+# Pelvis femenina: útero, ovarios y tubas uterinas
+[122,426,118,50]: Recto
+1: Ovario
+2: Tuba uterina
+3: Ligamento redondo del útero
+4: Fondo del útero
+6: Ovario
+7: Tuba uterina
+9+8: Ligamento redondo del útero
+10: Fondo de saco vesicouterino

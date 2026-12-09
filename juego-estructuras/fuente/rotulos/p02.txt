@@ -1,25 +1,26 @@
-# Espalda: músculos profundos (erector de la columna)
+# Espalda: músculos profundos (erectores de la columna)
 0: Músculo recto posterior menor de la cabeza
-2: Músculo recto posterior mayor de la cabeza
-3: Músculo oblicuo inferior de la cabeza
-4: Apófisis espinosa del axis
-6: Músculo semiespinoso cervical
-7+8: Apófisis espinosa de la séptima vértebra cervical
-10: Músculo iliocostal cervical
-11+13: Músculos intercostales externos
-14: Músculo iliocostal torácico
+1+3: Músculo recto posterior mayor de la cabeza
+4+5: Músculo oblicuo inferior de la cabeza
+6: Apófisis espinosa del axis
+7: Músculo semiespinoso cervical
+9+8: Músculo iliocostal cervical
+10: Músculos intercostales externos
+11+12: Músculo iliocostal torácico
 15: Músculo longísimo torácico
-17+18: Músculo iliocostal lumbar
-19+21: Músculo oblicuo externo del abdomen
-29: Músculo longísimo de la cabeza
-32: Músculo elevador de la escápula
-33: Músculo longísimo cervical
-34: Músculo iliocostal cervical
-35: Músculo romboides mayor
-36: Músculo espinoso torácico
-[1430,540,356,46]: Músculo iliocostal torácico
-38: Músculo longísimo torácico
-39: Músculo serrato posterior inferior
-40: Músculo iliocostal lumbar
-41: Músculo oblicuo interno del abdomen
-42: Cresta ilíaca
+16: Músculo iliocostal lumbar
+17: Músculo oblicuo interno del abdomen
+20: Músculo semiespinoso de la cabeza
+22+21: Músculo longísimo de la cabeza
+24+23: Músculo elevador de la escápula
+25: Músculo longísimo cervical
+27: Músculo iliocostal cervical
+28: Músculo romboides mayor
+30: Músculo espinoso torácico
+31: Músculo serrato anterior
+32: Músculo espinoso
+34: Músculo iliocostal lumbar
+36+35: Músculo serrato posterior inferior
+37: Músculo oblicuo interno del abdomen
+38: Cresta ilíaca
+incluir: 18+19

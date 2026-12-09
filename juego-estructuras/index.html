@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas de estructuras</title>
-<meta name="claude:search" content="Juego de estudio de anatomía sobre láminas de atlas con rótulos tapados. El juego señala una estructura y pide su nombre (opciones o escrito), o da un nombre y pide tocar el rótulo correcto; también hay un modo para explorar y destapar rótulos. Parecido a un examen práctico de anatomía o a tarjetas de estudio con imágenes.">
+<meta name="claude:search" content="Juego de estudio de anatomía sobre fotos de disección del atlas (imágenes de tercer parcial: espalda, tórax, abdomen e ingle, pelvis) con rótulos tapados. El juego señala una estructura y pide su nombre (opciones o escrito), o da un nombre y pide tocar el rótulo correcto; también hay un modo para explorar y destapar rótulos. Parecido a un examen práctico de anatomía o a tarjetas de estudio con imágenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@ button,select,input{font:inherit;color:inherit}
 .cv.miss{background:transparent;border:2px solid #dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.25);animation:none}
 .cv.hl{box-shadow:0 0 0 4px #f59e0b}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(29,78,216,.15)}}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
 @media (prefers-reduced-motion:reduce){.cv{animation:none!important;transition:none}}
 .cap{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
 .cap .nav{display:flex;gap:6px}
@@ -95,14 +95,14 @@ footer{padding:8px max(3vw,16px) 28px;color:var(--mut);font-size:13px;max-width:
 </head>
 <body>
 <header class="top">
-  <h1>Atlas de estructuras<small id="sub">Láminas con rótulos tapados</small></h1>
+  <h1>Atlas de estructuras<small id="sub">Imágenes con rótulos tapados</small></h1>
   <div class="modes" role="group" aria-label="Modo de juego">
     <button data-m="id" aria-pressed="true">Te señalo</button>
     <button data-m="loc" aria-pressed="false">Tú señalas</button>
     <button data-m="exp" aria-pressed="false">Explorar</button>
   </div>
   <div class="picks">
-    <select id="scope" aria-label="Láminas"></select>
+    <select id="scope" aria-label="Imágenes"></select>
     <select id="len" aria-label="Número de preguntas">
       <option value="10">10 preguntas</option>
       <option value="20">20 preguntas</option>
@@ -111,9 +111,9 @@ footer{padding:8px max(3vw,16px) 28px;color:var(--mut);font-size:13px;max-width:
   </div>
 </header>
 <main class="game">
-  <section class="stage" aria-label="Lámina">
+  <section class="stage" aria-label="Imagen">
     <div class="stagebar">
-      <div id="prompt" aria-live="polite">Cargando láminas…</div>
+      <div id="prompt" aria-live="polite">Cargando imágenes…</div>
       <div class="zoom">
         <button class="btn" id="zout" aria-label="Alejar">−</button>
         <span id="zval">100%</span>
@@ -125,7 +125,7 @@ footer{padding:8px max(3vw,16px) 28px;color:var(--mut);font-size:13px;max-width:
   </section>
   <aside class="panel" id="panel" aria-live="polite"></aside>
 </main>
-<footer>Láminas del PDF que subiste (Rohen, Yokochi y Lütjen-Drecoll, <i>Atlas de anatomía humana</i>, 9.ª ed., 2021), con los rótulos escritos a mano tapados. Los nombres se transcribieron de esos rótulos y se unificó la ortografía. La lámina 17 no se incluye porque no tiene nombres escritos. Atajos: 1–4 eligen opción, Enter pasa a la siguiente.</footer>
+<footer>Imágenes del 3.er parcial que subiste (fotos de Rohen, Yokochi y Lütjen-Drecoll, <i>Atlas de anatomía humana</i>, 9.ª ed., 2021), con los rótulos escritos a mano tapados. Los nombres se transcribieron de esos rótulos y se unificó la ortografía. No se incluyen las imágenes 6, 7 y 13 porque no tienen nombres escritos, ni la 15, que es la misma foto que la 14. Atajos: 1–4 eligen opción, Enter pasa a la siguiente.</footer>
 <script src="data.js"></script>
 <script>
 {
@@ -134,8 +134,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ZOOMS = [1, 1.5, 2, 3];
-const store = { get(){ try { return JSON.parse(localStorage.getItem('atlas-juego') || '{}'); } catch(e) { return {}; } },
-  set(v){ try { localStorage.setItem('atlas-juego', JSON.stringify(v)); } catch(e) {} } };
+const store = { get(){ try { return JSON.parse(localStorage.getItem('atlas-juego-3p') || '{}'); } catch(e) { return {}; } },
+  set(v){ try { localStorage.setItem('atlas-juego-3p', JSON.stringify(v)); } catch(e) {} } };
 const S = { mode:'id', scope:'p1', len:0, typed:false, zoom: innerWidth < 700 ? 2 : 1,
   queue:[], qi:0, right:0, wrong:0, streak:0, misses:[], answered:false, tries:0, page:null, expIdx:0, revealed:new Set() };
 
@@ -153,24 +153,24 @@ function matchScore(input, name){ const u = norm(input); if (!u) return 0; retur
 /* ---------- scope ---------- */
 const pagesById = Object.fromEntries(A.pages.map(p => [p.n, p]));
 function scopePages(){ if (S.scope === 'all') return A.pages; if (S.scope.startsWith('s:')) return A.pages.filter(p => p.section === S.scope.slice(2)); return [pagesById[+S.scope.slice(1)] || A.pages[0]]; }
-function buildScope(){ let h = '<option value="all">Todas las láminas (mezcladas)</option>';
+function buildScope(){ let h = '<option value="all">Todas las imágenes (mezcladas)</option>';
   A.sections.forEach(sec => { h += `<optgroup label="${esc(sec)}"><option value="s:${esc(sec)}">Toda la sección: ${esc(sec)}</option>`;
     A.pages.filter(p => p.section === sec).forEach(p => { h += `<option value="p${p.n}">${p.n}. ${esc(p.title)}</option>`; }); h += '</optgroup>'; });
   $('#scope').innerHTML = h; }
 const total = A.pages.reduce((s, p) => s + p.labels.length, 0);
-$('#sub').textContent = `${A.pages.length} láminas · ${total} rótulos para practicar`;
+$('#sub').textContent = `${A.pages.length} imágenes · ${total} rótulos para practicar`;
 
 /* ---------- plate ---------- */
 let pending = null;
 function showPage(p, after){ const img = $('#img');
   const draw = () => { $('#plate').style.width = (S.zoom * 100) + '%'; drawCovers(); after && after(); };
-  $('#cap').textContent = `Lámina ${p.n} · ${p.title}`;
+  $('#cap').textContent = `Imagen ${p.n} · ${p.title}`;
   if (S.page === p) { draw(); return; }
   S.page = p; S.revealed = new Set(); $('#covers').innerHTML = '';
   pending = p; img.onload = () => { if (pending === p) draw(); }; img.alt = p.title; img.src = p.img;
   if (img.complete && img.naturalWidth) draw(); }
 function drawCovers(){ const p = S.page; let h = '';
-  p.labels.forEach((L, i) => L.rects.forEach(r => { h += `<button class="cv" data-i="${i}" aria-label="Rótulo ${i + 1}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></button>`; }));
+  p.labels.forEach((L, i) => L.rects.forEach(r => { h += `<button class="cv" data-i="${i}" aria-label="Rótulo ${i + 1}" style="left:${r[0] - r[2] / 2}%;top:${r[1] - r[3] / 2}%;width:${r[2]}%;height:${r[3]}%;transform:rotate(${r[4] || 0}deg)"></button>`; }));
   $('#covers').innerHTML = h; paint(); }
 function setCls(i, cls){ document.querySelectorAll(`.cv[data-i="${i}"]`).forEach(b => { b.className = 'cv ' + cls; }); }
 function paint(){ const p = S.page; if (!p) return; const q = S.queue[S.qi];
@@ -209,7 +209,7 @@ function ask(){ const q = S.queue[S.qi]; if (!q) return finish(); S.answered = f
     if (S.typed) setTimeout(() => $('#ans') && $('#ans').focus({ preventScroll:true }), 50);
   } else {
     $('#prompt').innerHTML = `Toca el rótulo de:<b>${esc(q.name)}</b>`;
-    $('#panel').innerHTML = stats() + `<h2>Busca: ${esc(q.name)}</h2><p class="muted">Toca el recuadro que tapa ese nombre en la lámina.${S.zoom === 1 && innerWidth < 700 ? ' Usa + para acercar.' : ''}</p><div id="fb"></div><div class="row"><span class="grow"></span><button class="btn" id="skip">Mostrar</button></div>`;
+    $('#panel').innerHTML = stats() + `<h2>Busca: ${esc(q.name)}</h2><p class="muted">Toca el recuadro que tapa ese nombre en la imagen.${S.zoom === 1 && innerWidth < 700 ? ' Usa + para acercar.' : ''}</p><div id="fb"></div><div class="row"><span class="grow"></span><button class="btn" id="skip">Mostrar</button></div>`;
     showPage(q.page);
   }
   save(); }
@@ -242,10 +242,10 @@ function explore(){ const pages = scopePages(); S.expIdx = Math.min(S.expIdx, pa
   $('#prompt').innerHTML = '<b>Toca un rótulo para destaparlo</b>';
   showPage(p, () => { S.revealed = new Set(); paint(); });
   const names = p.labels.map((L, i) => ({ n:L.name, i })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
-  $('#panel').innerHTML = `<h2>Lámina ${p.n}</h2><p class="muted">${esc(p.title)} · ${p.labels.length} rótulos</p><div class="row"><button class="btn" id="all">Destapar todo</button><button class="btn" id="none">Tapar todo</button></div><ul class="names">${names.map(x => `<li><button data-n="${x.i}">${esc(x.n)}</button></li>`).join('')}</ul>`;
+  $('#panel').innerHTML = `<h2>Imagen ${p.n}</h2><p class="muted">${esc(p.title)} · ${p.labels.length} rótulos</p><div class="row"><button class="btn" id="all">Destapar todo</button><button class="btn" id="none">Tapar todo</button></div><ul class="names">${names.map(x => `<li><button data-n="${x.i}">${esc(x.n)}</button></li>`).join('')}</ul>`;
   save(); }
 function pageNav(){ const pages = scopePages(); const show = S.mode === 'exp' && pages.length > 1;
-  $('#pnav').innerHTML = show ? `<button class="btn" id="prev" ${S.expIdx ? '' : 'disabled'}>Anterior</button><button class="btn" id="nextp" ${S.expIdx < pages.length - 1 ? '' : 'disabled'}>Siguiente lámina</button>` : ''; }
+  $('#pnav').innerHTML = show ? `<button class="btn" id="prev" ${S.expIdx ? '' : 'disabled'}>Anterior</button><button class="btn" id="nextp" ${S.expIdx < pages.length - 1 ? '' : 'disabled'}>Siguiente imagen</button>` : ''; }
 
 /* ---------- wiring ---------- */
 function start(){ document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === S.mode)));
